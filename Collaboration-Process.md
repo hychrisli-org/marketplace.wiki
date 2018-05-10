@@ -28,7 +28,7 @@ https://help.github.com/articles/creating-a-pull-request/
 <img src="https://github.com/hychrisli-org/flight-delay/blob/master/resource/pull-request.png" height="70"/>  
 
 #### Sync with the master branch of the parent repo
-Setup the upstream, so when your for is out of sync, you can update your fork easily  
+Setup the upstream, so when your local repo (personal fork) is out of sync, you can update your fork easily  
 https://help.github.com/articles/syncing-a-fork/
 
 ```bash
