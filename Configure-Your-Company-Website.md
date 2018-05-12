@@ -7,7 +7,59 @@ export MARKET_HOST=<Ask Chris>
 export MARKET_DB_USER=<Ask Chris>
 export MARKET_DB_PASS=<Ask Chris>
 ```
-4. Restart apache2 (e.g. ```sudo service apache2 restart``` in Ubuntu)
+4. Restart apache2 (e.g. ```sudo service apache2 restart``` in Ubuntu)  
+
+### Create the Following PHP functions  
+You can take a look at this example [lib.php](https://github.com/hychrisli/web-app-php/blob/master/lib.php)  
+Create a file ```lib.php```, or reuse similar PHP script. Add the following: 
+```php
+function setUser($username){
+  if (isset($username)) {
+    setcookie("USER", $username);
+  }
+}
+
+function getUsername()
+{
+  if ( isset($_COOKIE["USER"]))
+    return $_COOKIE["USER"];
+  else
+    return "NULL";
+}
+
+function logVisit ($productId, $username){
+
+  $DBUSER = getenv('MARKET_DB_USER');
+  $DBPASS = getenv('MARKET_DB_PASS');
+  $HOST = getenv('MARKET_HOST');
+
+  $conn = new mysqli($HOST, $DBUSER, $DBPASS, 'marketplace');
+  if ($conn->connect_error) {
+    die("Connection failed:" . $conn->connect_error);
+  }
+  $conn->set_charset("utf8");
+
+  if ( ! isset($username) ) $username = getUsername();
+  if ( $username !== "NULL") $username = "'$username'";
+
+  $datetime = date('Y-m-d H:i:s');
+  $sql = "INSERT INTO VISIT_LOG(productId, username, visitTs) VALUES($productId,$username,'$datetime');";
+  $sql .= "UPDATE PRODUCT SET totVisits = totVisits + 1 where productId = $productId;";
+  $conn->multi_query($sql);
+}
+
+```  
+
+### Add the Following to the Beginning of Every Product / Service Page  
+You can take a look at this example [service-axles.php](https://github.com/hychrisli/web-app-php/blob/master/service-axles.php)  
+
+```php
+<?php include 'lib.php';
+if ( isset($_GET['username'])) setUser($_GET['username']);
+logVisit(<product Id number>, $_GET['username']);
+?>
+```  
+Please refer to the section below and find the ```<product Id number>``` for your page. 
 
 ### Products and IDs 
 1. Tsum Tsum Ice Cream Set                    	 http://www.isanlam.net/index.php/tsum-tsum-ice-cream-set/                    
