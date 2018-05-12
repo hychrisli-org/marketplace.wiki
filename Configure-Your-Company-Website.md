@@ -1,6 +1,6 @@
 ### Add Environment Variables to Apache2 
 1. Go to directory ```cd /etc/apache2```
-2. Open and Edit ```envvars``` file
+2. Open and Edit ```envvars``` file (e.g. ```sudo vi envars``` in Ubuntu)  
 3. Append the following: 
 ```
 export MARKET_HOST=<Ask Chris>
