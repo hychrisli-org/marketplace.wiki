@@ -41,7 +41,7 @@ export MARKET_DB_PASS=<Ask Chris>
 29. Locomotive Repair                          	 http://lamp.hychris.li/service-locomotive-repair.php                         
 30. Rail Car Repair                            	 http://lamp.hychris.li/service-railcar-repair.php                            
 31. Railway Consulting                         	 http://lamp.hychris.li/service-railway-consult.php                           
-32. Railway Consulting                         	 http://lamp.hychris.li/service-training.php                                  
+32. Railway Training                         	 http://lamp.hychris.li/service-training.php                                  
 33. Contract Distribution                      	 http://lamp.hychris.li/service-contract-distr.php                            
 34. Dota 2                                     	 http://gameseller.info/dota2.php                                             
 35. League of Legends                          	 http://gameseller.info/leagueoflegends.php                                   
