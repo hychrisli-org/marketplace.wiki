@@ -14,8 +14,8 @@ You can take a look at this example [lib.php](https://github.com/hychrisli/web-a
 Create a file ```lib.php```, or reuse similar PHP script. Add the following: 
 ```php
 <?php
-define('TIMEZONE', 'US/Pacific');
-date_default_timezone_set(TIMEZONE);
+define('TIMEZONE', 'US/Pacific');        // new line
+date_default_timezone_set(TIMEZONE);     // new line
 
 function setUser($username){
   if (isset($username)) {
@@ -42,8 +42,8 @@ function logVisit ($productId, $username){
     die("Connection failed:" . $conn->connect_error);
   }
   $conn->set_charset("utf8");
-  $tz = (new DateTime('now', new DateTimeZone('US/Pacific')))->format('P');
-  $conn->query("SET time_zone='$tz';");
+  $tz = (new DateTime('now', new DateTimeZone('US/Pacific')))->format('P');  // new line
+  $conn->query("SET time_zone='$tz';");                                      // new line
 
   if ( ! isset($username) ) $username = getUsername();
   if ( $username !== "NULL") $username = "'$username'";
@@ -52,7 +52,7 @@ function logVisit ($productId, $username){
   $sql = "INSERT INTO VISIT_LOG(productId, username, visitTs) VALUES($productId,$username,'$datetime');";
   $sql .= "UPDATE PRODUCT SET totVisits = totVisits + 1 where productId = $productId;";
   $conn->multi_query($sql);
-  $conn->close();
+  $conn->close();                                                           // new line
 }
 
 ```  
